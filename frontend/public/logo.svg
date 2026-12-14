@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <circle cx="100" cy="100" r="96" fill="#ffffff" stroke="#111111" stroke-width="4"/>
+  <circle cx="100" cy="100" r="72" fill="#800000" stroke="#d4af37" stroke-width="3"/>
+  <path id="topArc" d="M 24,100 A 76,76 0 1,1 176,100" fill="none"/>
+  <path id="botArc" d="M 18,105 A 82,82 0 0,0 182,105" fill="none"/>
+  <text font-family="Tahoma, sans-serif" font-size="13.5" font-weight="bold" fill="#111111">
+    <textPath href="#topArc" startOffset="50%" text-anchor="middle">วิทยาลัยเทคนิคสว่างแดนดิน</textPath>
+  </text>
+  <text font-family="Arial, sans-serif" font-size="10.5" font-weight="bold" fill="#111111">
+    <textPath href="#botArc" startOffset="50%" text-anchor="middle">SAWANGDAENDIN TECHNICAL COLLEGE</textPath>
+  </text>
+  <circle cx="100" cy="82" r="22" fill="none" stroke="#ffd700" stroke-width="4"/>
+  <circle cx="100" cy="82" r="8" fill="#ffd700"/>
+  <path d="M 65,135 Q 55,95 80,60 Q 75,95 85,135 Z" fill="#ffd700"/>
+  <path d="M 135,135 Q 145,95 120,60 Q 125,95 115,135 Z" fill="#ffd700"/>
+  <path d="M 85,138 L 115,138 L 100,108 Z" fill="#ffd700"/>
+</svg>
