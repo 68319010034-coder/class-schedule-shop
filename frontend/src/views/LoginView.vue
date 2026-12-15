@@ -63,7 +63,8 @@ const password = ref('');
 const error = ref('');
 const loading = ref(false);
 
-const API_URL = import.meta.env.VITE_API_URL || 'https://class-schedule-shop.onrender.com';
+const rawUrl = import.meta.env.VITE_API_URL || 'https://class-schedule-shop.onrender.com';
+const API_URL = rawUrl.replace(/\/api\/?$/, '').replace(/\/$/, '');
 
 const handleLogin = async () => {
   error.value = '';
