@@ -54,10 +54,8 @@
 
 <script setup>
 import { ref } from 'vue';
-import { useRouter } from 'vue-router';
 import axios from 'axios';
 
-const router = useRouter();
 const username = ref('');
 const password = ref('');
 const error = ref('');
@@ -80,7 +78,8 @@ const handleLogin = async () => {
     if (token) localStorage.setItem('token', token);
     if (user) localStorage.setItem('user', JSON.stringify(user));
 
-    router.push('/');
+    // โหลดหน้าหลักใหม่เพื่อให้ระบบอ่านค่า token และ user จาก localStorage ทันที
+    window.location.href = '/';
   } catch (err) {
     error.value = err.response?.data?.message || 'ชื่อผู้ใช้ รหัสนักศึกษา หรือรหัสผ่านไม่ถูกต้อง';
   } finally {
