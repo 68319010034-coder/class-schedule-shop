@@ -8,52 +8,82 @@
           <p class="text-muted mb-0">ระบบจัดตารางเรียนและตารางสอน</p>
         </div>
 
-        <div v-if="error" class="alert alert-danger py-2">{{ error }}</div>
+        <div v-if="error" class="alert alert-danger py-2 text-center">
+          {{ error }}
+        </div>
 
         <form @submit.prevent="handleLogin">
           <div class="mb-3">
-            <label class="form-label">ชื่อผู้ใช้งาน (Username)</label>
-            <input v-model="username" type="text" class="form-control" required placeholder="เช่น superadmin, admin, teacher1, student1" />
+            <label class="form-label fw-semibold">ชื่อผู้ใช้งาน / รหัสนักศึกษา</label>
+            <input
+              v-model.trim="username"
+              type="text"
+              class="form-control"
+              required
+              placeholder="กรอกชื่อผู้ใช้งาน หรือ รหัสนักศึกษา"
+              autocomplete="username"
+            />
           </div>
-          <div class="mb-3">
-            <label class="form-label">รหัสผ่าน (Password)</label>
-            <input v-model="password" type="password" class="form-control" required placeholder="รหัสเริ่มต้น: 123456" />
+
+          <div class="mb-4">
+            <label class="form-label fw-semibold">รหัสผ่าน (Password)</label>
+            <input
+              v-model="password"
+              type="password"
+              class="form-control"
+              required
+              placeholder="กรอกรหัสผ่าน"
+              autocomplete="current-password"
+            />
           </div>
-          <button type="submit" class="btn text-white w-100 py-2 fw-bold" style="background-color: #800000;">
-            <i class="bi bi-box-arrow-in-right me-1"></i> เข้าสู่ระบบ
+
+          <button
+            type="submit"
+            class="btn w-100 text-white fw-semibold py-2"
+            style="background-color: #800000;"
+            :disabled="loading"
+          >
+            <span v-if="loading" class="spinner-border spinner-border-sm me-2" role="status"></span>
+            {{ loading ? 'กำลังเข้าสู่ระบบ...' : 'เข้าสู่ระบบ' }}
           </button>
         </form>
-
-        <div class="mt-4 p-2 bg-light rounded small text-muted">
-          <strong>บัญชีทดสอบ (รหัสผ่าน <code>123456</code> ทุกบัญชี):</strong><br>
-          • <code>superadmin</code> (สิทธิ์สูงสุด)<br>
-          • <code>admin</code> (ผู้จัดตาราง)<br>
-          • <code>teacher1</code> (ผู้สอน - staff)<br>
-          • <code>student1</code> (ผู้เรียน - customer)
-        </div>
       </div>
     </div>
   </div>
 </template>
 
 <script setup>
-import { ref } from 'vue'
-import { useAuthStore } from '../stores/auth'
-import { useRouter } from 'vue-router'
+import { ref } from 'vue';
+import { useRouter } from 'vue-router';
+import axios from 'axios';
 
-const username = ref('')
-const password = ref('')
-const error = ref('')
-const auth = useAuthStore()
-const router = useRouter()
+const router = useRouter();
+const username = ref('');
+const password = ref('');
+const error = ref('');
+const loading = ref(false);
+
+const API_URL = import.meta.env.VITE_API_URL || 'https://class-schedule-shop.onrender.com';
 
 const handleLogin = async () => {
+  error.value = '';
+  loading.value = true;
+
   try {
-    error.value = ''
-    await auth.login(username.value, password.value)
-    router.push('/')
+    const response = await axios.post(`${API_URL}/api/auth/login`, {
+      username: username.value,
+      password: password.value,
+    });
+
+    const { token, user } = response.data;
+    if (token) localStorage.setItem('token', token);
+    if (user) localStorage.setItem('user', JSON.stringify(user));
+
+    router.push('/');
   } catch (err) {
-    error.value = err.response?.data?.message || 'เข้าสู่ระบบไม่สำเร็จ'
+    error.value = err.response?.data?.message || 'ชื่อผู้ใช้ รหัสนักศึกษา หรือรหัสผ่านไม่ถูกต้อง';
+  } finally {
+    loading.value = false;
   }
-}
+};
 </script>
